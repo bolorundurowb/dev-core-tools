@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { inject } from '@angular/core';
@@ -291,6 +291,7 @@ function escapeHtml(s: string): string {
       </div>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display:flex; flex-direction:column; flex:1; min-height:0; }
     .match-highlight { background: rgba(var(--teal-rgb, 56,178,172), 0.25); border-radius: 2px; outline: 1.5px solid var(--teal); }

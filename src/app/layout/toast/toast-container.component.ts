@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ToastService, Toast } from '../../core/services/toast.service';
 import { IconComponent } from '../../core/icon.component';
 
@@ -38,6 +38,7 @@ import { IconComponent } from '../../core/icon.component';
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     @keyframes toast-in {
       from { opacity: 0; transform: translateY(12px); }

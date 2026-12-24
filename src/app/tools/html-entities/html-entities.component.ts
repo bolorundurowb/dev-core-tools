@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
 import { CodeEditorComponent } from '../../core/components/code-editor/code-editor.component';
@@ -39,6 +39,7 @@ const REFERENCE_ENTITIES = [
     selector: 'dt-tool-html-entities',
     imports: [TopbarComponent, IconComponent, CodeEditorComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)">
   <dt-topbar [crumbs]="['Encoding & Decoding', 'HTML Entities Encoder/Decoder']" [toolId]="'html'" />

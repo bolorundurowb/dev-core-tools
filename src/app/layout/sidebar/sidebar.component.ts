@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { IconComponent } from '../../core/icon.component';
 import { PinnedService } from '../../core/services/pinned.service';
@@ -178,6 +178,7 @@ import { CATEGORIES, TOOL_BY_ID } from '../../core/tool-catalog';
       color: var(--teal);
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <nav
       style="

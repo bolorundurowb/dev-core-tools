@@ -306,6 +306,7 @@ export class DepNodeComponent {
   selector: 'dt-tool-nuget-tree',
   imports: [FormsModule, TopbarComponent, IconComponent, DepNodeComponent],
   styles: [`:host { display:flex; flex-direction:column; flex:1; min-height:0 }`],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 <style>
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }

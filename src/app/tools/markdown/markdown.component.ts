@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
@@ -97,6 +97,7 @@ console.log(greet('World'));
       </div>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display:flex; flex-direction:column; flex:1; min-height:0; }
     .md-preview h1,.md-preview h2,.md-preview h3,.md-preview h4 { font-weight:600; letter-spacing:-0.3px; margin:1.2em 0 0.5em; color:var(--text); }

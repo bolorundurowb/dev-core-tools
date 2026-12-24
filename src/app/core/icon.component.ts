@@ -1,4 +1,4 @@
-import { Component, input, computed, inject } from '@angular/core';
+import { Component, input, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 const PATHS: Record<string, string> = {
@@ -87,6 +87,7 @@ const PATHS: Record<string, string> = {
 @Component({
   selector: 'dt-icon',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 16 16" [style.color]="color()" style="flex-shrink:0;display:block" [innerHTML]="path()"></svg>`,
 })
 export class IconComponent {

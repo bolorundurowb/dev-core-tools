@@ -1,5 +1,6 @@
 import {
   Component, signal, computed, OnInit, OnDestroy, ChangeDetectorRef, inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
@@ -155,6 +156,7 @@ const COMMON_TZ = [
       color:var(--text-muted); letter-spacing:-1px; line-height:1;
     }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
   <dt-topbar [crumbs]="['Web & Network', 'Date & Time']" toolId="datetime-util" />

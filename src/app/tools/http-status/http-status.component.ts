@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
@@ -765,6 +765,7 @@ function getClassColor(code: number): { color: string; bg: string } {
       align-self: center;
     }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <dt-topbar [crumbs]="['Web & Network', 'HTTP Status Codes']" toolId="http-status" />
 

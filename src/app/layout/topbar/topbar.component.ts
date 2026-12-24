@@ -1,4 +1,4 @@
-import { Component, input, computed, inject } from '@angular/core';
+import { Component, input, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IconComponent } from '../../core/icon.component';
 import { SearchService } from '../../core/services/search.service';
@@ -7,6 +7,7 @@ import { PinnedService } from '../../core/services/pinned.service';
 @Component({
     selector: 'dt-topbar',
     imports: [IconComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <header
       class="flex items-center gap-3 flex-shrink-0"

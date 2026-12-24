@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IconComponent } from '../../core/icon.component';
@@ -39,6 +39,7 @@ const SHORTCUTS = [
     selector: 'dt-settings',
     imports: [FormsModule, IconComponent, TopbarComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0;height:100%}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
   <dt-topbar [crumbs]="['Settings', active()]" />
