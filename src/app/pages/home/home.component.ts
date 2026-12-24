@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { IconComponent } from '../../core/icon.component';
 import { PinnedService } from '../../core/services/pinned.service';
@@ -159,6 +159,7 @@ import { SettingsService } from '../../core/services/settings.service';
       margin-bottom: 8px;
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div style="flex:1; display:flex; flex-direction:column; min-height:0; background:var(--bg); font-family:var(--font-ui); height:100%;">
       <dt-topbar [crumbs]="['Home']" />

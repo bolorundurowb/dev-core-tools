@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { Router } from '@angular/router';
@@ -34,6 +34,7 @@ function formatArch(arch: string): string {
 @Component({
   selector: 'dt-first-run',
   imports: [FormsModule, IconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       style="

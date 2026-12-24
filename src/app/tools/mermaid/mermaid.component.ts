@@ -1,4 +1,4 @@
-import { Component, OnDestroy, signal, computed, inject, effect, untracked } from '@angular/core';
+import { Component, OnDestroy, signal, computed, inject, effect, untracked, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
@@ -96,6 +96,7 @@ const SAMPLE_KEYS = Object.keys(SAMPLES);
     }
     .mmd-preview ::ng-deep svg { max-width:100%; height:auto; }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
       <dt-topbar [crumbs]="['Text & Code', 'Mermaid Editor']" [toolId]="'mermaid'" />

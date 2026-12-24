@@ -8,6 +8,7 @@ import {
   ElementRef,
   AfterViewInit,
   effect,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
@@ -20,6 +21,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 @Component({
   selector: 'dt-command-palette',
   imports: [RouterModule, IconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (searchService.isOpen()) {
       <!-- Backdrop -->

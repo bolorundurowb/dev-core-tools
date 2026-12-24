@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
@@ -19,6 +19,7 @@ interface QROptions {
     selector: 'dt-tool-qr',
     imports: [FormsModule, TopbarComponent, IconComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)">
   <dt-topbar [crumbs]="['Web & Network', 'QR Code Generator']" [toolId]="'qr'" />

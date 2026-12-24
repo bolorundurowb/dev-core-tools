@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
 import { CodeEditorComponent } from '../../core/components/code-editor/code-editor.component';
@@ -142,6 +142,7 @@ function tomlToJson(text: string): unknown {
     selector: 'dt-tool-json-toml',
     imports: [TopbarComponent, IconComponent, CodeEditorComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)">
   <dt-topbar [crumbs]="['Data Transform', 'JSON / TOML Converter']" [toolId]="'json-toml'" />

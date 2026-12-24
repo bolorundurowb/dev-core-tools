@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { invoke } from '@tauri-apps/api/core';
 import { readFile } from '@tauri-apps/plugin-fs';
@@ -76,6 +76,7 @@ export function createIcoFromPng(pngBytes: Uint8Array, width: number, height: nu
     selector: 'dt-tool-img-converter',
     imports: [FormsModule, TopbarComponent, IconComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)">
   <dt-topbar [crumbs]="['Images', 'Image Converter']" [toolId]="'img-convert'" />

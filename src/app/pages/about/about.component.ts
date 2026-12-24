@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { open } from '@tauri-apps/plugin-shell';
 import { getVersion } from '@tauri-apps/api/app';
@@ -16,6 +16,7 @@ type UpdateStatus = 'idle' | 'checking' | 'up-to-date' | 'update-available' | 'e
   selector: 'dt-about',
   imports: [IconComponent, TopbarComponent],
   styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
   <dt-topbar [crumbs]="['Settings', 'About']" />

@@ -9,6 +9,7 @@ import {
   inject,
   computed,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { EditorComponent } from 'ngx-monaco-editor-v2';
 import { SettingsService, CODE_FONTS } from '../../services/settings.service';
@@ -86,6 +87,7 @@ function registerDtThemes(monaco: any): void {
     :host { display: block; width: 100%; height: 100%; overflow: hidden; }
     ngx-monaco-editor { display: block; width: 100%; height: 100%; }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ngx-monaco-editor
       style="width:100%;height:100%"

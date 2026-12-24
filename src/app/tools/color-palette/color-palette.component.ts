@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
@@ -256,6 +256,7 @@ const MODES: { id: HarmonyMode; label: string; desc: string }[] = [
       border-color: var(--border-strong);
     }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
   <dt-topbar [crumbs]="['Images', 'Colour Palette Generator']" toolId="palette-gen" />

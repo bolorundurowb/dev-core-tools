@@ -1,4 +1,4 @@
-import { Component, signal, computed, effect } from '@angular/core';
+import { Component, signal, computed, effect, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { v1, v4 } from 'uuid';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
@@ -34,6 +34,7 @@ const QUANTITY_OPTS = [1, 8, 32, 100];
     selector: 'dt-tool-uuid',
     imports: [FormsModule, TopbarComponent, IconComponent],
     styles: [`:host{display:flex;flex-direction:column;flex:1;min-height:0}`],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)">
   <dt-topbar [crumbs]="['Crypto', 'UUID Generator']" [toolId]="'uuid'" />

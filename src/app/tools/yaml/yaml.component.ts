@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
 import { IconComponent } from '../../core/icon.component';
 import { CodeEditorComponent } from '../../core/components/code-editor/code-editor.component';
@@ -231,6 +231,7 @@ function jsonToYaml(jsonStr: string): string {
       </div>
     </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`:host { display:flex; flex-direction:column; flex:1; min-height:0; }`]
 })
 export class YamlComponent {

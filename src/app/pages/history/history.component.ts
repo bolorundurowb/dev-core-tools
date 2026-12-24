@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IconComponent } from '../../core/icon.component';
 import { TopbarComponent } from '../../layout/topbar/topbar.component';
@@ -80,6 +80,7 @@ import { HistoryService, toolById } from '../../core/services/history.service';
       color: #b91c1c;
     }
   `],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
 <div style="flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg);font-family:var(--font-ui)">
   <dt-topbar [crumbs]="['History']" />

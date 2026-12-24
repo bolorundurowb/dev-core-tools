@@ -1,4 +1,4 @@
-import { Component, computed, inject, HostListener } from '@angular/core';
+import { Component, computed, inject, HostListener, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -16,6 +16,7 @@ import { ALL_TOOLS } from '../../core/tool-catalog';
 @Component({
   selector: 'dt-shell',
   imports: [RouterModule, SidebarComponent, CommandPaletteComponent, WindowControlsComponent, ToastContainerComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       class="flex flex-col h-screen overflow-hidden"

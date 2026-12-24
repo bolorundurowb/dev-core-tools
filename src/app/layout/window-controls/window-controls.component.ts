@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 
 type Platform = 'mac' | 'win' | 'nix';
@@ -158,6 +158,7 @@ function detectPlatform(): Platform {
     .nix-min { background: #febc2e; }
     .nix-max { background: #28c840; }
   `],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="titlebar" data-tauri-drag-region>
       @if (platform === 'mac') {
