@@ -39,7 +39,7 @@
     "diff": "^9.0.0",
     "js-beautify": "^1.15.4",
     "marked": "^18.0.4",
-    "mermaid": "^11.16.0",
+    "mermaid": "^12.2.0",
     "monaco-editor": "^0.55.1",
     "ngx-monaco-editor-v2": "^21.1.4",
     "qrcode": "^1.5.4",
@@ -52,7 +52,7 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^21.2.12",
+    "@angular-devkit/build-angular": "^21.2.29",
     "@angular/cli": "^21.2.28",
     "@angular/compiler-cli": "^21.2.24",
     "@tauri-apps/cli": "^2.12.1",
